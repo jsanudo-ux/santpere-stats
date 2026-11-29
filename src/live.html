@@ -38,6 +38,7 @@ td.w{color:#30d158;font-weight:800}td.l{color:#ff453a;font-weight:800}td.t{font-
 .bxw{overflow-x:auto;border-radius:18px;background:#1c1c1e;-webkit-overflow-scrolling:touch}.bx{font-size:13px;min-width:520px;overflow:visible!important;border-radius:0;border-collapse:separate;border-spacing:0}.bx th.n,.bx td.n{z-index:2;box-shadow:6px 0 8px -6px rgba(0,0,0,.8)}.bx th{background:#1c1c1e}.bx th.n,.bx td.n{text-align:left;padding-left:12px;position:sticky;left:0;background:#1c1c1e;white-space:nowrap}.bx td.n em{color:#888;font-style:normal;font-size:11.5px}td.wr{color:#ffd60a;font-weight:800}
 .oc{display:inline-block;width:7px;height:7px;border-radius:50%;background:#30d158;margin-right:6px;vertical-align:middle}
 #ck{font:800 20px 'Barlow Condensed',system-ui;letter-spacing:1px}.ckr{color:#30d158}.cks{color:#ffd60a}
+.ra{margin:10px auto 0;width:max-content;padding:6px 14px;border-radius:999px;font:800 15px 'Barlow Condensed',system-ui;letter-spacing:1px;text-transform:uppercase;animation:raI .5s cubic-bezier(.2,1.5,.4,1)}.raU{background:#fff;color:var(--acc);box-shadow:0 0 18px color-mix(in srgb,var(--acc) 60%,transparent)}.raT{background:#2a2410;color:#ffd60a;border:1px solid #ffd60a}@keyframes raI{from{transform:scale(.3);opacity:0}}
 .gb{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(transparent,#0b0b0c 30%);z-index:20}
 .gw{max-width:540px;margin:auto}.gt{height:22px;border-radius:999px;background:#1c1c1e;overflow:hidden;position:relative;margin-bottom:8px;border:1px solid #2a2a2d}
 .gt i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#ffd60a,#ff9f0a,#ff453a);transition:width .6s ease}
@@ -76,7 +77,7 @@ const d=new Date(M.ts);
 a.innerHTML=`<div class="hd">${LOGO?`<img src="${LOGO}" alt="">`:`<div class="ini">${esc(ini(M.t))}</div>`}<div><b>${esc(M.t)}</b><small>${esc(M.c||'')}</small></div></div>
 <div class="st"><span class="${M.f?'':'on'}">${M.f?L.end:'● '+L.live}</span></div>
 <div class="sb">${tm(left,L.home)}<div class="dash">–</div>${tm(right,L.away)}</div>
-${M.f?'':`<p class="q">${M.q>=5?L.ot:L.q+' '+M.q}${M.ck?` · <b id="ck" class="${M.ck[1]?'ckr':'cks'}"></b>`:''}</p>`}
+${M.ra&&!M.f?`<div class="ra ${M.ra[1]?'raU':'raT'}">${M.ra[1]?'🔥':'⚠️'} ${L.run} ${M.ra[0]}-0${M.ra[1]?'':' '+esc(M.r||L.rival)}</div>`:''}${M.f?'':`<p class="q">${M.q>=5?L.ot:L.q+' '+M.q}${M.ck?` · <b id="ck" class="${M.ck[1]?'ckr':'cks'}"></b>`:''}</p>`}
 ${P.length?`<div class="g">${L.parc}</div><table><tr><th></th>${P.map((_,i)=>`<th>${qn(i)}</th>`).join('')}<th>Total</th></tr>${V?rowT+rowU:rowU+rowT}${M.hr?`<tr><th style="text-align:left;padding-left:12px">${L.acc}</th>${acc.map(v=>`<td style="color:#999;font-size:12px">${v}</td>`).join('')}<td></td></tr>`:''}</table>`:''}
 ${M.lg2&&M.lg2.length?`<div class="g">${L.plays}</div><div class="pbp">${M.lg2.map((e,i)=>{if(e[1]==='S')return`<div class="pr ps${i===0?' nw':''}"><span class="pq">${qn(e[0]-1)}</span><span class="pw"><span class="si">▲</span> <em>${esc(e[2])}</em> <b>${esc(e[3])}</b><br><span class="so">▼</span> <em>${esc(e[4])}</em> <b>${esc(e[5])}</b></span><span class="pk">🔄</span></div>`;const R=e[1]==='R',k=e[e.length-1],ok=/\+$/.test(k)||/^R/.test(k)||k==='FR',ko=/-$/.test(k)||k==='FA';return`<div class="pr${i===0?' nw':''}"><span class="pq">${qn(e[0]-1)}</span><span class="pw">${R?`<b>${esc(M.r||L.rival)}</b>`:`<em>${esc(e[1])}</em> <b>${esc(e[2])}</b>`}</span><span class="pk ${ok?(R?'kr':'kg'):ko?'kb':''}">${esc(L.ev[k]||k)}</span></div>`}).join('')}</div>`:''}
 ${M.bx&&M.bx.length?`<div class="g">${L.box}</div><div class="bxw"><table class="bx"><tr><th class="n">${L.pl}</th><th>PTS</th><th>T2</th><th>T3</th><th>TL</th><th>REB</th><th>AST</th><th>REC</th><th>TAP</th><th>FAL</th><th>FR</th></tr>${M.bx.map(b=>`<tr><td class="n">${b[14]?'<i class="oc"></i>':''}<em>${esc(b[0]?'#'+b[0]:'')}</em> ${esc(b[1])}</td><td class="t">${b[2]}</td><td>${b[3]}/${b[4]}</td><td>${b[5]}/${b[6]}</td><td>${b[7]}/${b[8]}</td><td>${b[9]}</td><td>${b[10]}</td><td>${b[11]}</td><td>${b[12]}</td><td class="${b[13]>=5?'l':b[13]>=4?'wr':''}">${b[13]}</td><td>${b[15]||0}</td></tr>`).join('')}</table></div>`:''}
@@ -103,7 +104,7 @@ function react(o,n){if(!o||n.ts<=o.ts)return;const du=(n.a||0)-(o.a||0),dt=(n.b|
 if(du>0){RUN.u+=du;RUN.t=0}if(dt>0){RUN.t+=dt;RUN.u=0}
 if(n.f&&!o.f){if((n.a||0)>(n.b||0))big(L.win,`${n.a} - ${n.b}`,1);return}
 if(du===3){big(L.tri,'',1);return}
-if(du>0&&RUN.u>=6&&RUN.u-du<6||du>0&&RUN.u>=10&&RUN.u-du<10){big(`${RUN.u}-0`,L.run,1);return}
+if(n.ra&&n.ra[1]&&(!o.ra||!o.ra[1]||o.ra[0]<6)&&n.ra[0]>=6||n.ra&&n.ra[1]&&o.ra&&o.ra[1]&&o.ra[0]<10&&n.ra[0]>=10){big(`${n.ra[0]}-0`,L.run,1);return}
 if(du>0)rain({'🏀':du*2});
 if(n.q>o.q&&!n.f)big(o.q===2?L.qeH:L.qe(o.q>=4?'PR':'C'+o.q),'',0)}
 function gInit(){const ge=document.getElementById('ge');ge.innerHTML=EM.map(e=>`<button aria-label="${e}">${e}</button>`).join('');ge.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',ev=>{ev.preventDefault();tap(b.textContent,b)}));document.getElementById('gb').hidden=false;heatDraw();gLive()}
