@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0c">
+<title>Marcador en directo</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--acc:#D7141A;--acc2:color-mix(in srgb,var(--acc) 55%,#000)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0c;color:#f2f2f2;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 14px 30px;max-width:560px;margin:auto}
+.hd{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,var(--acc),var(--acc2))}
+.hd img,.hd .ini{width:46px;height:46px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
+.hd .ini{display:flex;align-items:center;justify-content:center;color:var(--acc);font:800 20px 'Barlow Condensed',system-ui}
+.hd b{display:block;font:800 22px/1 'Barlow Condensed',system-ui;letter-spacing:1.5px;text-transform:uppercase}
+.hd small{display:block;margin-top:4px;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;opacity:.9}
+.st{display:flex;justify-content:center;margin:16px 0 8px}
+.st span{font-size:12px;font-weight:800;letter-spacing:1.5px;padding:5px 12px;border-radius:999px;background:#1c1c1e;border:1px solid #333}
+.st .on{color:#fff;background:var(--acc);border-color:transparent;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{opacity:.55}}
+.sb{background:#1c1c1e;border-radius:22px;padding:18px 12px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;text-align:center}
+.tm span{display:block;font:800 15px/1.1 'Barlow Condensed',system-ui;letter-spacing:1px;text-transform:uppercase;min-height:34px}
+.tm b{display:block;font:800 64px/1 'Barlow Condensed',system-ui;margin-top:6px}
+.tm.us b{color:var(--acc)}.tm small{display:block;font-size:10.5px;color:#888;letter-spacing:1.5px;margin-top:2px}
+.dash{font:800 40px/1 'Barlow Condensed',system-ui;color:#555;padding-top:46px}
+.q{text-align:center;margin-top:10px;color:#aaa;font-size:13px}
+.g{margin:22px 4px 8px;font:800 13px 'Barlow Condensed',system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#ccc}
+table{width:100%;border-collapse:collapse;background:#1c1c1e;border-radius:18px;overflow:hidden;font-size:14px;text-align:center}
+th,td{padding:10px 4px;border-bottom:1px solid #2a2a2d}tr:last-child td,tr:last-child th{border-bottom:0}
+th{color:#999;font-weight:600;font-size:12px}td.n{text-align:left;padding-left:12px;font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.w{color:#30d158;font-weight:800}td.l{color:#ff453a;font-weight:800}td.t{font-weight:800}
+.ft{text-align:center;color:#666;font-size:11.5px;margin-top:22px;line-height:1.5}
+.em{text-align:center;color:#999;margin-top:40px;line-height:1.6}
+</style></head><body>
+<div id="app"><p class="em">Conectando…</p></div>
+<script>
+const topic=(location.hash||'').slice(1).replace(/[^a-z0-9\-]/gi,'');
+const T={es:{live:'EN DIRECTO',end:'FINAL',wait:'Esperando el próximo partido…',home:'LOCAL',away:'VISITANTE',q:'Cuarto',ot:'Prórroga',parc:'Parciales',acc:'Marcador',upd:'Actualizado',nolink:'Enlace no válido.',src:'Marcador no oficial, anotado desde la banda.'},
+ca:{live:'EN DIRECTE',end:'FINAL',wait:'Esperant el proper partit…',home:'LOCAL',away:'VISITANT',q:'Quart',ot:'Pròrroga',parc:'Parcials',acc:'Marcador',upd:'Actualitzat',nolink:'Enllaç no vàlid.',src:'Marcador no oficial, anotat des de la banda.'}};
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let M=null,L=T[(navigator.language||'es').startsWith('ca')?'ca':'es'];
+function qn(i){return i<4?'C'+(i+1):'PR'}
+function ini(n){return (n||'?').replace(/^(CB|CE|UE|AE|Club|Bàsquet|Basket|Básquet)\s+/i,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+function draw(){const a=document.getElementById('app');if(!topic){a.innerHTML=`<p class="em">${L.nolink}</p>`;return}
+if(!M){a.innerHTML=`<p class="em">${L.wait}</p>`;return}
+if(M.lg&&T[M.lg])L=T[M.lg];document.documentElement.style.setProperty('--acc',M.ac||'#D7141A');document.documentElement.lang=M.lg||'es';
+const us={n:M.t,s:M.a,u:1},th={n:M.r||'—',s:M.hr?M.b:'–',u:0},V=M.l==='V',left=V?th:us,right=V?us:th;
+const tm=(x,lab)=>`<div class="tm${x.u?' us':''}"><span>${esc(x.n)}</span><b>${x.s}</b><small>${lab}</small></div>`;
+const P=M.p||[];let x=0,y=0;const acc=P.map(([u,t])=>{x+=u;y+=t||0;return V?`${y}-${x}`:`${x}-${y}`});
+const rowU=`<tr><td class="n">${esc(M.t)}</td>${P.map(([u,t])=>`<td class="${t==null?'':u>t?'w':u<t?'l':''}">${u}</td>`).join('')}<td class="t">${M.a}</td></tr>`;
+const rowT=`<tr><td class="n">${esc(M.r||'—')}</td>${P.map(([u,t])=>`<td>${t==null?'–':t}</td>`).join('')}<td class="t">${M.hr?M.b:'–'}</td></tr>`;
+const d=new Date(M.ts);
+a.innerHTML=`<div class="hd">${M.li&&/^data:image\/jpeg;base64,/.test(M.li)?`<img src="${M.li}" alt="">`:`<div class="ini">${esc(ini(M.t))}</div>`}<div><b>${esc(M.t)}</b><small>${esc(M.c||'')}</small></div></div>
+<div class="st"><span class="${M.f?'':'on'}">${M.f?L.end:'● '+L.live}</span></div>
+<div class="sb">${tm(left,L.home)}<div class="dash">–</div>${tm(right,L.away)}</div>
+${M.f?'':`<p class="q">${M.q>=5?L.ot:L.q+' '+M.q}</p>`}
+${P.length?`<div class="g">${L.parc}</div><table><tr><th></th>${P.map((_,i)=>`<th>${qn(i)}</th>`).join('')}<th>Total</th></tr>${V?rowT+rowU:rowU+rowT}${M.hr?`<tr><th style="text-align:left;padding-left:12px">${L.acc}</th>${acc.map(v=>`<td style="color:#999;font-size:12px">${v}</td>`).join('')}<td></td></tr>`:''}</table>`:''}
+<p class="ft">${L.upd} ${d.toLocaleTimeString(M.lg==='ca'?'ca-ES':'es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}<br>${L.src}</p>`}
+function take(txt){try{const m=JSON.parse(txt);if(m&&m.v===1&&(!M||m.ts>=M.ts)){M=m;draw()}}catch(e){}}
+async function poll(){try{const r=await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=all`,{cache:'no-store'});const t=await r.text();t.split('\n').filter(Boolean).forEach(l=>{try{const o=JSON.parse(l);if(o.event==='message')take(o.message)}catch(e){}});if(!M)draw()}catch(e){draw()}}
+function live(){try{const es=new EventSource(`https://ntfy.sh/${topic}/sse`);es.onmessage=ev=>{try{const o=JSON.parse(ev.data);if(o.event==='message')take(o.message)}catch(e){}};es.onerror=()=>{}}catch(e){setInterval(poll,10000)}}
+if(topic){poll().then(live);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}else draw();
+</script>
+</body></html>

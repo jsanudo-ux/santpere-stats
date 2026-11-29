@@ -1,0 +1,6 @@
+*.json
+!package.json
+copias/
+backups/
+node_modules/
+_site/
