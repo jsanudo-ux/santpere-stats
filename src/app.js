@@ -755,9 +755,9 @@ function clkNag(){const w=$('clkw');if(w){w.classList.remove('nag');void w.offse
 function clkEdit(){const v=prompt(L.clkEditQ,fmtClk(clkRem()));if(!v)return;const m=v.match(/^(\d{1,2})(?:[:.,](\d{1,2}))?$/);if(!m)return;clkInit();const ms=Math.min(qLen(),(+m[1]*60+(+(m[2]||0)))*1000);if(S.clk.run){S.clk.t0=Date.now();}S.clk.ms=ms;save();clkDraw()}
 const fmtClk=ms=>{const t=Math.ceil(ms/1000),m=Math.floor(t/60),s=t%60;return m+':'+String(s).padStart(2,'0')};
 function setQ(q){if(S.clk&&S.clk.run)clkStop();S.q=q;S.clk={ms:qLen(q),run:false,t0:0,q};save();render()}
-function clkDraw(){const w=$('clkw');if(!w)return;if(!clkOn()||!(curTab==='partido'&&S.view==='play')){w.innerHTML='';return}clkInit();const r=clkRem(),run=S.clk.run,fin=r<=0;
+function clkDraw(){const w=$('clkw');if(!w)return;if(!clkOn()||!(curTab==='partido'&&S.view==='play')){w.innerHTML='';w.dataset.k='';return}clkInit();const r=clkRem(),run=S.clk.run,fin=r<=0;
 w.className=(run?'run':fin?'fin':'stop')+(w.classList.contains('nag')?' nag':'');
-w.innerHTML=`<button class="ckt" onclick="clkEdit()">${fmtClk(r)}</button><span class="cks">${fin?L.clkEnd(qn(S.q)):run?L.clkRun:L.clkStopT}</span>${fin?(S.q<5?`<button class="ckb nx" onclick="setQ(${S.q+1})">${qn(S.q+1)} ▶</button>`:''):`<button class="ckb" onclick="clkTog()">${run?'⏸':'▶'}</button>`}`}
+const lab=fin?L.clkEnd(qn(S.q)):run?L.clkRun:L.clkStopT,key=(fin?'f'+S.q:run?'r':'s')+LANG;if(w.dataset.k===key&&w.firstChild){w.firstChild.textContent=fmtClk(r);return}w.dataset.k=key;w.innerHTML=`<button class="ckt" onclick="clkEdit()">${fmtClk(r)}</button><span class="cks">${lab}</span>${fin?(S.q<5?`<button class="ckb nx" onclick="setQ(${S.q+1})">${qn(S.q+1)} ▶</button>`:''):`<button class="ckb" onclick="clkTog()">${run?'⏸':'▶'}</button>`}`}
 setInterval(()=>{if(!S.clk||!S.clk.run)return;minAcc();if(clkRem()<=0){S.clk.ms=0;S.clk.run=false;MT=0;save();vibra();flash(L.clkEnd(qn(S.q)));livePub()}clkDraw();if(Date.now()%5000<260)save()},250);
 function setCompact(v){S.compact=v;save();render()}
 function anota(id,k){cur=id;if(!PTSK[k]){gesto(id,k);return}act(k)}
