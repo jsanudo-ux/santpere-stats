@@ -536,7 +536,7 @@ const gCls=k=>['FA','RE','AS','RB'].includes(k)?'g'+k:/-$/.test(k)?'gKO':'gOK';
 z.addEventListener('pointermove',e=>{if(!G||e.pointerId!==G.p)return;const dx=e.clientX-G.x,dy=e.clientY-G.y,el=G.el;const ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)>4){const c=v=>Math.max(-70,Math.min(70,v));el.style.transition='none';el.style.position='relative';el.style.zIndex=5;el.style.transform=ay>=ax?`translateY(${c(dy)}px)`:`translateX(${c(dx)}px)`;const k=dirK(dx,dy);el.classList.remove('gFA','gRE','gAS','gRB','gOK','gKO');if(k)el.classList.add(gCls(k))}});
 const suelta=el=>{if(!el)return;el.style.transition='transform .25s cubic-bezier(.3,1.4,.5,1)';el.style.transform='';el.style.zIndex='';el.classList.remove('gFA','gRE','gAS','gRB','gOK','gKO')};
 z.addEventListener('pointerup',e=>{if(!G||e.pointerId!==G.p){G=null;return}const dx=e.clientX-G.x,dy=e.clientY-G.y,id=G.id;suelta(G.el);G=null;if(cambio)return;
-const k=dirK(dx,dy);if(k){anulaToques();gesto(id,k)}else if(Math.hypot(dx,dy)>12){anulaToques()}});
+const k=dirK(dx,dy);if(k){anulaToques();gesto(id,k)}else if(Math.hypot(dx,dy)>22){anulaToques()}else{e.preventDefault();tocaPista(id)}});
 z.addEventListener('pointercancel',()=>{if(G){suelta(G.el);G=null;anulaToques()}})}
 function anulaToques(){swallowT=Date.now();clearTimeout(tapT);tapN=0;tapId=null}
 function falta(id){gesto(id,'FA')}
@@ -556,7 +556,7 @@ function tablaDe(jug,ev,el,mn){const ph=jug.map(actual),hm=mn&&Object.values(mn)
 function render(){
 $('lista').innerHTML=S.jug.map(j=>`<div><input type="number" inputmode="numeric" placeholder="${L.num}" value="${esc(j.d)}" style="width:64px;padding:8px" onchange="cambiaD(${j.id},this.value)"><span class="info plnm">${esc(j.n)}</span><button onclick="delP(${j.id})">✕</button></div>`).join('')||`<p style="color:#888">${L.addHint}</p>`;
 const ae=document.activeElement;if(ae!==$('rival'))$('rival').value=S.rival||'';$('fecha').value=S.fecha||'';
-$('sel').innerHTML=S.jug.filter(j=>S.pista.includes(j.id)).map(j=>{const x=st(S.ev,j.id),f=x.FA;return`<button class="${cambio?(OUT.includes(j.id)?'sel':''):(cur===j.id?'on':'')}" data-id="${j.id}" onclick="tocaPista(${j.id})">${j.f?av(j):jer(j.d,1)}${nm2(j)}${f?`<span class="fb f${Math.min(f,5)}">${f}</span>`:''}<span class="ppl${x.PTS?'':' z'}"><b>${x.PTS}</b> pts</span></button>`}).join('');
+$('sel').innerHTML=S.jug.filter(j=>S.pista.includes(j.id)).map(j=>{const x=st(S.ev,j.id),f=x.FA;return`<button class="${cambio?(OUT.includes(j.id)?'sel':''):(cur===j.id?'on':'')}" data-id="${j.id}" onclick="if(cambio)tocaPista(${j.id})">${j.f?av(j):jer(j.d,1)}${nm2(j)}${f?`<span class="fb f${Math.min(f,5)}">${f}</span>`:''}<span class="ppl${x.PTS?'':' z'}"><b>${x.PTS}</b> pts</span></button>`}).join('');
 $('cuartos').innerHTML=[1,2,3,4,5].map(q=>`<button class="${S.q===q?'on':''}" onclick="setQ(${q})">${qn(q)}</button>`).join('');
 const P=st(S.ev,null).PTS;$('marc').innerHTML=marcador(P);{const r=$('bRedo');if(r)r.disabled=!(S.redo&&S.redo.length)}{const v=S.loc==='V',d=$('dteams');if(d)d.classList.toggle('away',v);rsh();const ft=$('fechaTxt');if(ft&&S.fecha){const dt=new Date(S.fecha+'T12:00');{const t=dt.toLocaleDateString(LANG==='ca'?'ca-ES':'es-ES',{weekday:'long',day:'numeric',month:'long'});ft.textContent=t[0].toUpperCase()+t.slice(1)}}}clkDraw();{const lb=$('livebox');if(lb)lb.innerHTML=liveBox();const w=$('swC');if(w)w.checked=compacto();const v=$('swV');if(v)v.checked=S.vib!==false;const f2=$('swF2');if(f2)f2.checked=S.fiba2===true}actBadges();{const cl=$('convl');if(cl){const nc=S.noConv||[];cl.innerHTML=S.jug.map(j=>{const a=actual(j),on=!nc.includes(j.id);return`<button class="cvc${on?' on':''}" onclick="togConv(${j.id})"><b>${esc(a.d||'–')}</b>${esc(String(a.n).split(' ')[0])}</button>`}).join('');$('convN').textContent=`${S.jug.length-nc.filter(id=>S.jug.some(j=>j.id===id)).length}/${S.jug.length}`}}{const k=kitDe(S);if(JSON.stringify(k)!==JSON.stringify(KIT)){KIT=k;setTimeout(()=>render(),0)}const kc=$('kitcfg');if(kc&&!$('ajustes').classList.contains('hide'))kc.innerHTML=kitHTML()}calRender();$('gcfg').innerHTML=gCfg();$('pcfg').classList.toggle('hide',S.view==='play');$('pplay').classList.toggle('hide',S.view!=='play');{const tf=tFal(),tr=tFalR();const e=$('tfal');if(e){e.innerHTML=L.tFouls(tf)+` · ${L.rivalS}: <b class="${tr>=4?'bR':''}">${tr}</b>`;e.className=tf>=4?'bonus':''}const b=$('bTM');if(b){const n=tmLeft();b.textContent=n?L.tmBtn(n):L.tmNone;b.disabled=!n}}document.body.classList.toggle('compact',compacto());document.body.classList.toggle('playing',curTab==='partido'&&S.view==='play');wakeOn();prevM();
 $('log').innerHTML=S.ev.slice(-15).reverse().map(e=>{if(e.k==='TM')return`<div>${qn(e.q)} · ${L.tmLog}</div>`;if(isR(e))return`<div>${qn(e.q)} · ${esc(S.rival||L.noRival)} +${e.k[1]}</div>`;const j=S.jug.find(x=>x.id===e.p);return`<div>${qn(e.q)} · ${j?esc(dn(j)):'?'} — ${L.ev[e.k]||e.k}</div>`}).join('');
@@ -568,8 +568,10 @@ function modoCambio(){cambio=!cambio;if(cambio)clkStop(1);OUT=[];IN=[];render()}
 const tg=(a,id)=>{const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1)};
 let tapN=0,tapT=null,tapId=null;
 function tocaPista(id){if(cambio){tg(OUT,id);if(IN.length&&OUT.length===IN.length){hacerCambios();return}render();return}if(Date.now()-swallowT<350)return;
-if(tapId!==id)tapN=0;tapId=id;tapN++;if(tapN>=2)vibra();clearTimeout(tapT);if(tapN===1){tapWas=subAbierto===id;cur=id;render()}
-subOff();tapT=setTimeout(()=>{const n=tapN;tapN=0;tapId=null;if(n===1&&compacto()&&!tapWas)subOn(id);else if(n===2)anota(id,GM().t2);else if(n>=3)anota(id,GM().t3)},330)}
+if(tapId!==id)tapN=0;tapId=id;tapN++;if(tapN>=2)vibra();clearTimeout(tapT);subOff();
+if(tapN===1){tapWas=subAbierto===id;cur=id;document.querySelectorAll('#sel button[data-id]').forEach(b=>b.classList.toggle('on',+b.dataset.id===id));if(compacto()&&!tapWas)subOn(id)}
+if(tapN>=3){tapN=0;tapId=null;anota(id,GM().t3);return}
+tapT=setTimeout(()=>{const n=tapN;tapN=0;tapId=null;if(n===2)anota(id,GM().t2);else{const so=subAbierto;render();if(so)subOn(so)}},280)}
 const compacto=()=>S.compact!==false;
 let subT=null;
 let subAbierto=null,tapWas=false,SD=null;
