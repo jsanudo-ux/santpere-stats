@@ -723,7 +723,7 @@ let LPN=0;
 function lNom(j){const e=EQ(),f=e.liveNames||'ini',p=String(j.n||'').trim().split(/\s+/);if(f==='num')return j.d!==''&&j.d!=null?'#'+j.d:'—';if(f==='full')return j.n;return p[0]+(p[1]?' '+p[1][0].toUpperCase()+'.':'')}
 function liveStats(){const e=EQ();if(!e.liveStats)return{};const js=S.jug.filter(j=>esConv(S,j)&&(S.jugaron.includes(j.id)||S.pista.includes(j.id)||S.ev.some(x=>x.p===j.id)));
 const bx=js.map(j=>{const x=st(S.ev,j.id),c=k=>S.ev.filter(v=>v.p===j.id&&v.k===k).length;return[String(j.d??''),lNom(j),x.PTS,c('T2+'),c('T2+')+c('T2-'),c('T3+'),c('T3+')+c('T3-'),c('TL+'),c('TL+')+c('TL-'),x.REB,x.AS,x.RB,x.TP,x.FA,S.pista.includes(j.id)?1:0,x.FR||0]}).sort((a,b)=>b[2]-a[2]);
-const dn={};S.jug.forEach(j=>dn[j.id]=[String(j.d??''),lNom(j)]);const lg=S.ev.filter(v=>v.k!=='TM').slice(-14).reverse().map(v=>v.p===0?[v.q,'R',v.k]:[v.q,...(dn[v.p]||['',''] ),v.k]);return{bx,lg2:lg}}
+const dn={};S.jug.forEach(j=>dn[j.id]=[String(j.d??''),lNom(j)]);const al=[];const sb=(S.subs||[]).filter(x=>x.at<=S.ev.length);let si=0;S.ev.forEach((v,ix)=>{while(si<sb.length&&sb[si].at<=ix)al.push({s:sb[si++]});al.push(v)});while(si<sb.length)al.push({s:sb[si++]});const lg=al.filter(v=>v.k!=='TM').slice(-14).reverse().map(v=>v.s?[v.s.q,'S',...(dn[v.s.i]||['','']),...(dn[v.s.o]||['',''])]:v.p===0?[v.q,'R',v.k]:[v.q,...(dn[v.p]||['',''] ),v.k]);return{bx,lg2:lg}}
 function liveSend(){if(!LQ)return;const m={...LQ},e=EQ();LPN++;const li=liveLogo(),body0=JSON.stringify(m);if(li&&body0.length+li.length<3900)m.li=li;else if(li&&(LPN%12===1))fetch('https://ntfy.sh/'+e.live,{method:'POST',body:JSON.stringify({v:1,k:'logo',li,ts:m.ts}),keepalive:true}).catch(()=>{});
 const mm=LQ;fetch('https://ntfy.sh/'+e.live,{method:'POST',body:JSON.stringify(m),keepalive:true}).then(r=>{if(r.ok&&LQ===mm){LQ=null;liveOK=Date.now();const d=$('liveSt');if(d)d.textContent=L.liveSent}}).catch(()=>{const d=$('liveSt');if(d)d.textContent=L.liveWait})}
 let liveOK=0;addEventListener('online',()=>liveSend());
@@ -769,7 +769,7 @@ const fl=(el,from,ex)=>{if(!el||!from)return;const to=el.getBoundingClientRect()
 fl(document.querySelector(`#sel button[data-id="${p.n}"]`),p.iR,[{boxShadow:'0 0 0 3px #34c759, 0 10px 30px rgba(52,199,89,.6)'},{boxShadow:'0 0 0 0 transparent'}]);
 fl(document.querySelector(`#banco button[data-id="${p.o}"]`),p.oR,[{opacity:1,boxShadow:'0 0 0 3px #ff453a'},{opacity:.75,boxShadow:'0 0 0 0 transparent'}]);
 }),0);
-OUT.forEach((o,k)=>{const n=IN[k],i=S.pista.indexOf(o),sale=S.jug.find(j=>j.id===o),entra=S.jug.find(j=>j.id===n);S.pista[i]=n;marca(n);{const bi=S.bOrd.indexOf(n);if(bi>=0)S.bOrd[bi]=o;else S.bOrd.push(o)}if(cur===o)cur=null;flash(`🔄 ${qn(S.q)} · ${L.subIn} ${dn(entra)} · ${L.subOut} ${dn(sale)}`)});
+if(!S.subs)S.subs=[];OUT.forEach((o,k)=>{const n=IN[k],i=S.pista.indexOf(o);S.subs.push({q:S.q,i:n,o,at:S.ev.length});const sale=S.jug.find(j=>j.id===o),entra=S.jug.find(j=>j.id===n);S.pista[i]=n;marca(n);{const bi=S.bOrd.indexOf(n);if(bi>=0)S.bOrd[bi]=o;else S.bOrd.push(o)}if(cur===o)cur=null;flash(`🔄 ${qn(S.q)} · ${L.subIn} ${dn(entra)} · ${L.subOut} ${dn(sale)}`)});
 OUT=[];IN=[];save();render()}
 function quitarPista(){if(OUT.length){S.pista=S.pista.filter(x=>!OUT.includes(x));if(OUT.includes(cur))cur=null;OUT=[];IN=[];save();render()}}
 function renderPista(){const n=S.pista.length;
@@ -865,7 +865,7 @@ if(!S.ev.length){$('msg').textContent=L.nothing;return}
 if(!S.rival){tab('partido');$('rival').focus();flash(L.needRival);return}
 confirmar(L.confSave(S.rival),async()=>{
 const hid=Date.now();if(S.calId){const c=(S.cal||[]).find(x=>x.id===S.calId);if(c)c.hid=hid}livePub(true);S.calId=null;H.unshift({id:hid,rival:S.rival,fecha:S.fecha,rp:S.rp===''?'':+S.rp,loc:S.loc||'L',min:cl(S.min||{}),noConv:[...(S.noConv||[])],jug:S.jug.map(({f,...j})=>j),ev:S.ev,jugaron:[...new Set([...S.jugaron,...S.ev.map(e=>e.p).filter(Boolean)])]});
-S.ev=[];S.redo=[];S.pista=[];S.jugaron=[];S.noConv=[];S.min={};S.clk=null;cambio=false;S.q=1;S.rival='';S.rp='';S.fecha=hoy();S.loc='L';S.view='cfg';cur=null;save();
+S.ev=[];S.subs=[];S.redo=[];S.pista=[];S.jugaron=[];S.noConv=[];S.min={};S.clk=null;cambio=false;S.q=1;S.rival='';S.rp='';S.fecha=hoy();S.loc='L';S.view='cfg';cur=null;save();
 $('msg').textContent=L.savingD;const ok=await persistir();tab('historial');
 if(!ok)$('hlist').insertAdjacentHTML('afterbegin',`<p class="msg">${L.localOnly}</p>`);setTimeout(()=>confirmar(L.askBk,exportar),300)})}
 function m2loc(){const m=H.find(x=>x.id===hSel);return m&&m.loc==='V'?'L':'V'}
@@ -1021,12 +1021,12 @@ const fin=e=>{if(!DG||e.pointerId!==DG.p)return;const d=DG;DG=null;z.classList.r
 if(e.type!=='pointercancel'&&Math.abs(dx)>w*0.25){const left=d.c.getBoundingClientRect().left<z.getBoundingClientRect().left+w/2;const usLeft=S.loc!=='V';const isUs=d.c.id==='tUs';const goingRight=dx>0;
 if((isUs&&usLeft&&goingRight)||(isUs&&!usLeft&&!goingRight)||(!isUs&&usLeft&&!goingRight)||(!isUs&&!usLeft&&goingRight)){setLoc(S.loc==='V'?'L':'V');z.classList.add('swapped');setTimeout(()=>z.classList.remove('swapped'),450)}}};
 z.addEventListener('pointerup',fin);z.addEventListener('pointercancel',fin)}
-function eliminarM(){confirmar(L.confDelM,()=>{S.ev=[];S.redo=[];S.q=1;S.rp='';S.pista=[];S.jugaron=[];S.rival='';S.fecha=hoy();S.loc='L';S.view='cfg';cur=null;cambio=S.jug.length>0;OUT=[];IN=[];save();render()})}
+function eliminarM(){confirmar(L.confDelM,()=>{S.ev=[];S.subs=[];S.redo=[];S.q=1;S.rp='';S.pista=[];S.jugaron=[];S.rival='';S.fecha=hoy();S.loc='L';S.view='cfg';cur=null;cambio=S.jug.length>0;OUT=[];IN=[];save();render()})}
 const vsT=(m,rv)=>m.loc==='V'?`${rv} vs ${TEAM}`:`${TEAM} vs ${rv}`;
 const rsT=(m,a,b)=>b===''||b==null?`${a} ${L.pts}`:(m.loc==='V'?`${b} - ${a}`:`${a} - ${b}`);
 function confirmar(t,f){$('mtxt').textContent=t;$('msi').onclick=()=>{cerrar();f()};$('modal').classList.remove('hide')}
 function cerrar(){$('modal').classList.add('hide')}
-function nuevo(){confirmar(L.confNew,()=>{S.ev=[];S.redo=[];S.q=1;S.rp='';S.pista=[];S.jugaron=[];cur=null;save();render();$('msg').textContent=''})}
+function nuevo(){confirmar(L.confNew,()=>{S.ev=[];S.subs=[];S.redo=[];S.q=1;S.rp='';S.pista=[];S.jugaron=[];cur=null;save();render();$('msg').textContent=''})}
 function swInit(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js').then(reg=>{
 const show=()=>{if(document.getElementById('updb'))return;const b=document.createElement('div');b.id='updb';b.innerHTML=`<span>${L.upd}</span><button>${L.updBtn}</button>`;b.querySelector('button').onclick=()=>{const w=reg.waiting;if(w)w.postMessage('skip')};document.body.appendChild(b)};
 if(reg.waiting&&navigator.serviceWorker.controller)show();
