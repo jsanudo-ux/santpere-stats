@@ -571,7 +571,7 @@ function tocaPista(id){if(cambio){tg(OUT,id);if(IN.length&&OUT.length===IN.lengt
 if(tapId!==id)tapN=0;tapId=id;tapN++;if(tapN>=2)vibra();clearTimeout(tapT);subOff();
 if(tapN===1){tapWas=subAbierto===id;cur=id;document.querySelectorAll('#sel button[data-id]').forEach(b=>b.classList.toggle('on',+b.dataset.id===id));}
 if(tapN>=3){tapN=0;tapId=null;anota(id,GM().t3);return}
-tapT=setTimeout(()=>{const n=tapN;tapN=0;tapId=null;if(n===2)anota(id,GM().t2);else{const so=subAbierto;render();if(so)subOn(so)}},280)}
+tapT=setTimeout(()=>{const n=tapN;tapN=0;tapId=null;if(n===2)anota(id,GM().t2);else{const so=subAbierto;render();if(so)subOn(so)}},450)}
 const compacto=()=>S.compact!==false;
 let subT=null;
 let subAbierto=null,tapWas=false,SD=null;
