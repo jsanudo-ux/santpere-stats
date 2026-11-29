@@ -19,7 +19,7 @@ for env in prod beta; do
   cp src/live.html "$D/live.html"
   for w in 500 600 700 800; do cp "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-$w-normal.woff2" "$D/fonts/"; done
   cp src/icon.svg "$D/icon.svg"
-  cp src/icons/*.png "$D/icons/"
+  if [ "$env" = beta ] && [ -d src/icons-beta ]; then cp src/icons-beta/*.png "$D/icons/"; else cp src/icons/*.png "$D/icons/"; fi
 done
 [ -f _site/index.html ] || printf '<!DOCTYPE html><meta charset="utf-8"><title>Marcador Basket</title><p>En preparación.</p>' > _site/index.html
 touch _site/.nojekyll
