@@ -31,14 +31,20 @@ th{color:#999;font-weight:600;font-size:12px}td.n{text-align:left;padding-left:1
 td.w{color:#30d158;font-weight:800}td.l{color:#ff453a;font-weight:800}td.t{font-weight:800}
 .ft{text-align:center;color:#666;font-size:11.5px;margin-top:22px;line-height:1.5}
 .em{text-align:center;color:#999;margin-top:40px;line-height:1.6}
+.pbp{background:#1c1c1e;border-radius:18px;overflow:hidden}.pr{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #2a2a2d;font-size:14px}.pr:last-child{border-bottom:0}
+.pr.nw{background:color-mix(in srgb,var(--acc) 16%,transparent);animation:nw 1s ease-out}@keyframes nw{from{background:color-mix(in srgb,var(--acc) 45%,transparent)}}
+.pq{color:#888;font-size:12px;width:24px;flex:none}.pw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pw em{color:#999;font-style:normal;font-size:12px}
+.pk{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:8px;background:#2c2c2e;white-space:nowrap}.pk.kg{background:#1f3a26;color:#30d158}.pk.kb{background:#3a1f1f;color:#ff6b6b}.pk.kr{background:#2c2c2e;color:#ddd}
+.bxw{overflow-x:auto;border-radius:18px}.bx{font-size:13px;min-width:520px}.bx th.n,.bx td.n{text-align:left;padding-left:12px;position:sticky;left:0;background:#1c1c1e;white-space:nowrap}.bx td.n em{color:#888;font-style:normal;font-size:11.5px}td.wr{color:#ffd60a;font-weight:800}
+.oc{display:inline-block;width:7px;height:7px;border-radius:50%;background:#30d158;margin-right:6px;vertical-align:middle}
 </style></head><body>
 <div id="app"><p class="em">Conectando…</p></div>
 <script>
 const topic=(location.hash||'').slice(1).replace(/[^a-z0-9\-]/gi,'');
-const T={es:{live:'EN DIRECTO',end:'FINAL',wait:'Esperando el próximo partido…',home:'LOCAL',away:'VISITANTE',q:'Cuarto',ot:'Prórroga',parc:'Parciales',acc:'Marcador',upd:'Actualizado',nolink:'Enlace no válido.',src:'Marcador no oficial, anotado desde la banda.'},
-ca:{live:'EN DIRECTE',end:'FINAL',wait:'Esperant el proper partit…',home:'LOCAL',away:'VISITANT',q:'Quart',ot:'Pròrroga',parc:'Parcials',acc:'Marcador',upd:'Actualitzat',nolink:'Enllaç no vàlid.',src:'Marcador no oficial, anotat des de la banda.'}};
+const T={es:{live:'EN DIRECTO',end:'FINAL',wait:'Esperando el próximo partido…',home:'LOCAL',away:'VISITANTE',q:'Cuarto',ot:'Prórroga',parc:'Parciales',acc:'Marcador',upd:'Actualizado',nolink:'Enlace no válido.',src:'Marcador no oficial, anotado desde la banda.',plays:'Jugada a jugada',box:'Estadísticas',pl:'Jugadora',rival:'Rival',onc:'en pista',ev:{'T2+':'Canasta de 2','T2-':'Fallo de 2','T3+':'Triple','T3-':'Fallo de 3','TL+':'Tiro libre','TL-':'Fallo de TL',RE:'Rebote',RO:'Rebote',RD:'Rebote',AS:'Asistencia',RB:'Recuperación',TP:'Tapón',FA:'Falta',R1:'+1',R2:'+2',R3:'+3'}},
+ca:{live:'EN DIRECTE',end:'FINAL',wait:'Esperant el proper partit…',home:'LOCAL',away:'VISITANT',q:'Quart',ot:'Pròrroga',parc:'Parcials',acc:'Marcador',upd:'Actualitzat',nolink:'Enllaç no vàlid.',src:'Marcador no oficial, anotat des de la banda.',plays:'Jugada a jugada',box:'Estadístiques',pl:'Jugadora',rival:'Rival',onc:'a pista',ev:{'T2+':'Cistella de 2','T2-':'Fallada de 2','T3+':'Triple','T3-':'Fallada de 3','TL+':'Tir lliure','TL-':'Fallada de TL',RE:'Rebot',RO:'Rebot',RD:'Rebot',AS:'Assistència',RB:'Recuperació',TP:'Tap',FA:'Falta',R1:'+1',R2:'+2',R3:'+3'}}};
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let M=null,L=T[(navigator.language||'es').startsWith('ca')?'ca':'es'];
+let M=null,LOGO='',L=T[(navigator.language||'es').startsWith('ca')?'ca':'es'];
 function qn(i){return i<4?'C'+(i+1):'PR'}
 function ini(n){return (n||'?').replace(/^(CB|CE|UE|AE|Club|Bàsquet|Basket|Básquet)\s+/i,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()}
 function draw(){const a=document.getElementById('app');if(!topic){a.innerHTML=`<p class="em">${L.nolink}</p>`;return}
@@ -50,13 +56,16 @@ const P=M.p||[];let x=0,y=0;const acc=P.map(([u,t])=>{x+=u;y+=t||0;return V?`${y
 const rowU=`<tr><td class="n">${esc(M.t)}</td>${P.map(([u,t])=>`<td class="${t==null?'':u>t?'w':u<t?'l':''}">${u}</td>`).join('')}<td class="t">${M.a}</td></tr>`;
 const rowT=`<tr><td class="n">${esc(M.r||'—')}</td>${P.map(([u,t])=>`<td>${t==null?'–':t}</td>`).join('')}<td class="t">${M.hr?M.b:'–'}</td></tr>`;
 const d=new Date(M.ts);
-a.innerHTML=`<div class="hd">${M.li&&/^data:image\/jpeg;base64,/.test(M.li)?`<img src="${M.li}" alt="">`:`<div class="ini">${esc(ini(M.t))}</div>`}<div><b>${esc(M.t)}</b><small>${esc(M.c||'')}</small></div></div>
+a.innerHTML=`<div class="hd">${LOGO?`<img src="${LOGO}" alt="">`:`<div class="ini">${esc(ini(M.t))}</div>`}<div><b>${esc(M.t)}</b><small>${esc(M.c||'')}</small></div></div>
 <div class="st"><span class="${M.f?'':'on'}">${M.f?L.end:'● '+L.live}</span></div>
 <div class="sb">${tm(left,L.home)}<div class="dash">–</div>${tm(right,L.away)}</div>
 ${M.f?'':`<p class="q">${M.q>=5?L.ot:L.q+' '+M.q}</p>`}
 ${P.length?`<div class="g">${L.parc}</div><table><tr><th></th>${P.map((_,i)=>`<th>${qn(i)}</th>`).join('')}<th>Total</th></tr>${V?rowT+rowU:rowU+rowT}${M.hr?`<tr><th style="text-align:left;padding-left:12px">${L.acc}</th>${acc.map(v=>`<td style="color:#999;font-size:12px">${v}</td>`).join('')}<td></td></tr>`:''}</table>`:''}
+${M.lg2&&M.lg2.length?`<div class="g">${L.plays}</div><div class="pbp">${M.lg2.map((e,i)=>{const R=e[1]==='R',k=e[e.length-1],ok=/\+$/.test(k)||/^R/.test(k),ko=/-$/.test(k)||k==='FA';return`<div class="pr${i===0?' nw':''}"><span class="pq">${qn(e[0]-1)}</span><span class="pw">${R?`<b>${esc(M.r||L.rival)}</b>`:`<em>${esc(e[1])}</em> <b>${esc(e[2])}</b>`}</span><span class="pk ${ok?(R?'kr':'kg'):ko?'kb':''}">${esc(L.ev[k]||k)}</span></div>`}).join('')}</div>`:''}
+${M.bx&&M.bx.length?`<div class="g">${L.box}</div><div class="bxw"><table class="bx"><tr><th class="n">${L.pl}</th><th>PTS</th><th>T2</th><th>T3</th><th>TL</th><th>REB</th><th>AST</th><th>REC</th><th>TAP</th><th>FAL</th></tr>${M.bx.map(b=>`<tr><td class="n">${b[14]?'<i class="oc"></i>':''}<em>${esc(b[0]?'#'+b[0]:'')}</em> ${esc(b[1])}</td><td class="t">${b[2]}</td><td>${b[3]}/${b[4]}</td><td>${b[5]}/${b[6]}</td><td>${b[7]}/${b[8]}</td><td>${b[9]}</td><td>${b[10]}</td><td>${b[11]}</td><td>${b[12]}</td><td class="${b[13]>=5?'l':b[13]>=4?'wr':''}">${b[13]}</td></tr>`).join('')}</table></div>`:''}
 <p class="ft">${L.upd} ${d.toLocaleTimeString(M.lg==='ca'?'ca-ES':'es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}<br>${L.src}</p>`}
-function take(txt){try{const m=JSON.parse(txt);if(m&&m.v===1&&(!M||m.ts>=M.ts)){M=m;draw()}}catch(e){}}
+function take(txt){try{const m=JSON.parse(txt);if(!m||m.v!==1)return;if(m.li&&/^data:image\/jpeg;base64,/.test(m.li)){LOGO=m.li;try{localStorage.setItem('lg_'+topic,LOGO)}catch(e){}}if(m.k==='logo'){if(M)draw();return}if(!M||m.ts>=M.ts){M=m;draw()}}catch(e){}}
+try{LOGO=localStorage.getItem('lg_'+topic)||''}catch(e){}
 async function poll(){try{const r=await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=all`,{cache:'no-store'});const t=await r.text();t.split('\n').filter(Boolean).forEach(l=>{try{const o=JSON.parse(l);if(o.event==='message')take(o.message)}catch(e){}});if(!M)draw()}catch(e){draw()}}
 function live(){try{const es=new EventSource(`https://ntfy.sh/${topic}/sse`);es.onmessage=ev=>{try{const o=JSON.parse(ev.data);if(o.event==='message')take(o.message)}catch(e){}};es.onerror=()=>{}}catch(e){setInterval(poll,10000)}}
 if(topic){poll().then(live);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}else draw();
