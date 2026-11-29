@@ -182,12 +182,11 @@ document.body.innerHTML=`<style>${CSS}</style>
 </div>
 <div id="pplay">
 <div class="score sb" id="marc"></div>
-<div id="clkw"></div>
 <div class="tinfo"><span id="tfal"></span><div class="q" id="cuartos"></div></div>
 <div class="lbl" id="lblPista"></div>
 <div class="players" id="sel"></div>
 <div id="subm"></div>
-<button id="bCambio" onclick="modoCambio()" style="width:100%;margin-bottom:8px"></button>
+<div class="ckrow"><div id="clkw"></div><button id="bCambio" onclick="modoCambio()"></button></div>
 <div id="zonaBanco" class="hide"><div class="bench" id="banco"></div></div>
 <div class="grid" id="acts"></div>
 <div class="urow"><button onclick="undo()">${L.undo}</button><button id="bRedo" onclick="redo()">${L.redo}</button></div>
@@ -395,10 +394,11 @@ body.bedit .tabs{display:none!important}#toastb.flt{bottom:calc(env(safe-area-in
 .cerow{display:flex;align-items:center;gap:10px}.cerow img{width:54px;height:54px;border-radius:10px;object-fit:contain;background:#fff}
 .kpick{display:flex;gap:10px}.kpick button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px}.kpick button.sel{border-color:var(--acc)!important;box-shadow:0 0 0 2px var(--acc)}
 .livb{margin-top:10px}.livec{grid-column:1/-1;justify-self:center;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:1px;background:rgba(0,0,0,.3);border-radius:999px;padding:2px 9px;margin-bottom:2px;animation:lvp 1.6s ease-in-out infinite}@keyframes lvp{50%{opacity:.45}}
-#clkw{display:flex;align-items:center;gap:10px;margin:-4px 0 10px;padding:8px 10px;border-radius:16px;background:#1c1c1e;border:1px solid #333}#clkw:empty{display:none}
+.ckrow{display:flex;gap:8px;align-items:stretch;margin:2px 0 8px}.ckrow #bCambio{flex:none;width:96px;padding:6px;font-size:13px;line-height:1.2;white-space:normal}.ckrow #clkw:empty+#bCambio{flex:1;width:auto}
+#clkw{flex:1;min-width:0;display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px;border-radius:16px;background:#1c1c1e;border:1px solid #333}#clkw:empty{display:none}
 #clkw .ckt{font:800 34px/1 'Barlow Condensed',system-ui;letter-spacing:1px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0 4px;min-width:96px;text-align:left}
-#clkw .cks{flex:1;font-size:12px;font-weight:800;letter-spacing:1.5px}
-#clkw .ckb{width:64px;height:48px;padding:0;border-radius:14px;font-size:24px}
+#clkw .cks{flex:1;min-width:0;font-size:11px;font-weight:800;letter-spacing:1.5px}
+#clkw .ckb{width:72px;height:56px;padding:0;border-radius:14px;font-size:24px}
 #clkw.run{border-color:#30d158}#clkw.run .ckt,#clkw.run .cks{color:#30d158}#clkw.run .ckb{background:#2c2c2e!important}
 #clkw.stop{border-color:#ffd60a;background:#2b2410}#clkw.stop .ckt,#clkw.stop .cks{color:#ffd60a;animation:ckp 1.2s ease-in-out infinite}#clkw.stop .ckb{background:#30d158!important;color:#000!important;border-color:#30d158!important}
 #clkw.fin{border-color:var(--acc)}#clkw.fin .ckt{color:var(--acc)}#clkw .ckb.nx{width:auto;padding:0 14px;font-size:16px;background:var(--acc)!important}
