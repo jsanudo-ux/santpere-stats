@@ -39,16 +39,19 @@ td.w{color:#30d158;font-weight:800}td.l{color:#ff453a;font-weight:800}td.t{font-
 .oc.off{background:transparent}.dn{display:inline-block;min-width:24px;font-style:normal;color:#999;margin-right:4px}.oc{display:inline-block;width:7px;height:7px;border-radius:50%;background:#30d158;margin-right:6px;vertical-align:middle}
 #ck{font:800 20px 'Barlow Condensed',system-ui;letter-spacing:1px}.ckr{color:#30d158}.cks{color:#ffd60a}
 .ra{margin:10px auto 0;width:max-content;padding:6px 14px;border-radius:999px;font:800 15px 'Barlow Condensed',system-ui;letter-spacing:1px;text-transform:uppercase;animation:raI .5s cubic-bezier(.2,1.5,.4,1)}.raU{background:#fff;color:var(--acc);box-shadow:0 0 18px color-mix(in srgb,var(--acc) 60%,transparent)}.raT{background:#2a2410;color:#ffd60a;border:1px solid #ffd60a}@keyframes raI{from{transform:scale(.3);opacity:0}}
-.hoop{position:fixed;left:50%;top:22vh;width:170px;height:170px;margin-left:-85px;pointer-events:none;z-index:40;animation:hpF 1.9s ease forwards}
-@keyframes hpF{0%,85%{opacity:1}100%{opacity:0}}
-.hoop .bl{transform-box:fill-box;transform-origin:center;animation:bl .9s cubic-bezier(.3,0,.6,1) forwards}
-@keyframes bl{0%{transform:translate(-70px,-40px) scale(.9) rotate(0)}45%{transform:translate(-20px,-75px) rotate(120deg)}75%{transform:translate(0,-8px) rotate(220deg)}100%{transform:translate(0,42px) scale(.85) rotate(260deg);opacity:.2}}
-.hoop .nt{transform-box:fill-box;transform-origin:top;animation:nt .5s ease .62s}
-@keyframes nt{40%{transform:scaleY(1.25) scaleX(.85)}100%{transform:none}}
-.hoop .t3{font:900 64px 'Barlow Condensed',system-ui;fill:#fff;stroke:var(--acc);stroke-width:3;paint-order:stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:t3 .9s cubic-bezier(.2,1.6,.4,1) .7s forwards}
-@keyframes t3{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
-.hoop .ry{stroke:#ffd60a;stroke-width:4;stroke-linecap:round;opacity:0;animation:ry .6s ease-out .75s forwards}
-@keyframes ry{0%{opacity:1;stroke-dasharray:0 40}100%{opacity:0;stroke-dasharray:18 40;stroke-dashoffset:-22}}
+.hoop{position:fixed;left:50%;top:16vh;width:220px;margin-left:-110px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:40;animation:hpF 2.5s ease forwards;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7))}
+@keyframes hpF{0%{opacity:0;transform:scale(.9)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.hoop .bl{transform-box:fill-box;transform-origin:center;animation:bl 1s cubic-bezier(.35,0,.55,1) .1s both}
+@keyframes bl{0%{transform:translate(-95px,-60px) rotate(0)}40%{transform:translate(-38px,-92px) rotate(150deg)}72%{transform:translate(0,-12px) rotate(250deg)}88%{transform:translate(0,26px) scale(.92) rotate(280deg);opacity:1}100%{transform:translate(0,62px) scale(.85) rotate(300deg);opacity:0}}
+.hoop .nt{transform-box:fill-box;transform-origin:top;animation:nt .55s ease .82s}
+@keyframes nt{35%{transform:scaleY(1.3) scaleX(.82)}70%{transform:scaleY(.92)}100%{transform:none}}
+.hoop .t3{font:900 70px 'Barlow Condensed',system-ui;fill:#fff;stroke:var(--acc);stroke-width:4;paint-order:stroke;transform-box:fill-box;transform-origin:center;opacity:0;animation:t3 .8s cubic-bezier(.2,1.7,.4,1) .95s forwards}
+@keyframes t3{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+.hoop .ry{stroke:#ffd60a;stroke-width:4;stroke-linecap:round;opacity:0;animation:ry .7s ease-out 1s forwards}
+@keyframes ry{0%{opacity:1;stroke-dasharray:0 50}100%{opacity:0;stroke-dasharray:22 50;stroke-dashoffset:-28}}
+.hn{margin-top:-14px;font:900 30px/1 'Barlow Condensed',system-ui;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;background:linear-gradient(100deg,#fff 0%,#fff 38%,var(--acc) 48%,#ffd60a 52%,#fff 62%,#fff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 70%,transparent));opacity:0;animation:hnI .5s cubic-bezier(.2,1.5,.4,1) 1s forwards,hnS 1.2s linear 1.1s 2}
+@keyframes hnI{from{opacity:0;transform:translateY(10px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes hnS{from{background-position:100% 0}to{background-position:0 0}}
 .gb{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:linear-gradient(transparent,#0b0b0c 30%);z-index:20}
 .gw{max-width:540px;margin:auto}.gt{height:22px;border-radius:999px;background:#1c1c1e;overflow:hidden;position:relative;margin-bottom:8px;border:1px solid #2a2a2d}
 .gt i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#ffd60a,#ff9f0a,#ff453a);transition:width .6s ease}
@@ -110,15 +113,22 @@ function flush(){PT=null;const c=PEND;PEND={};if(!Object.keys(c).length)return;L
 function gTake(txt){try{const m=JSON.parse(txt);if(!m||!m.c||m.id===MYID)return;const c={};let n=0;for(const e in m.c)if(EM.includes(e)){const v=Math.min(30,+m.c[e]||0);c[e]=v;n+=v}if(n){rain(c);heat(n)}}catch(e){}}
 function gLive(){}
 function big(t,s,conf){const d=document.createElement('div');d.className='big';d.innerHTML=`<b>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2300);if(conf)confeti();try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}}
-function hoop(tri){const d=document.createElement('div');d.className='hoop';const rays=tri?[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return`<line class="ry" x1="${85+c*30}" y1="${50+s*30}" x2="${85+c*62}" y2="${50+s*62}"/>`}).join(''):'';
-d.innerHTML=`<svg viewBox="0 0 170 170" width="170" height="170">${rays}<rect x="50" y="48" width="70" height="50" rx="4" fill="rgba(255,255,255,.06)" stroke="#888" stroke-width="2"/><rect x="70" y="72" width="30" height="22" fill="none" stroke="#888" stroke-width="2"/><g class="nt"><path d="M55 104 L63 138 M70 104 L74 140 M85 104 L85 141 M100 104 L96 140 M115 104 L107 138 M57 116 L113 116 M60 128 L110 128" stroke="#ddd" stroke-width="2" fill="none"/></g><g class="bl"><circle cx="85" cy="90" r="15" fill="#ee6c1b"/><path d="M70 90h30M85 75v30M74 79c6 6 6 16 0 22M96 79c-6 6-6 16 0 22" stroke="#5a2a0a" stroke-width="1.6" fill="none"/></g><ellipse cx="85" cy="104" rx="32" ry="6" fill="none" stroke="#ff453a" stroke-width="4"/>${tri?'<text class="t3" x="85" y="62" text-anchor="middle">3</text>':''}</svg>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2000);try{navigator.vibrate&&navigator.vibrate(tri?[30,40,30]:25)}catch(e){}}
+function hoop(tri,nm){const d=document.createElement('div');d.className='hoop';const rays=tri?[0,40,80,120,160,200,240,280,320].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return`<line class="ry" x1="${100+c*34}" y1="${52+s*30}" x2="${100+c*70}" y2="${52+s*62}"/>`}).join(''):'';
+const net=[];for(let k=0;k<7;k++){const x0=66+k*11.3,x1=78+k*7.3;net.push(`M${x0} 112 L${x1} 160`);net.push(`M${x0} 112 L${x0+(k<6?11.3:0)} 112`)}const nx=[];for(let k=0;k<6;k++){const a=66+k*11.3,b=78+(k+1)*7.3;nx.push(`M${a} 112 L${b} 160`)}
+d.innerHTML=`<svg viewBox="0 0 200 200" width="200" height="200"><defs><radialGradient id="bg1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb060"/><stop offset=".55" stop-color="#f0701a"/><stop offset="1" stop-color="#9c3a06"/></radialGradient><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.22)"/><stop offset="1" stop-color="rgba(255,255,255,.06)"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="3"/></filter></defs>${rays}
+<rect x="52" y="28" width="96" height="70" rx="6" fill="url(#bb)" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/><rect x="80" y="62" width="40" height="30" rx="2" fill="none" stroke="var(--acc)" stroke-width="3"/>
+<rect x="96" y="98" width="8" height="10" fill="#bbb"/><path d="M66 112 A34 8 0 0 1 134 112" fill="none" stroke="#c2410c" stroke-width="4"/>
+<g class="bl"><circle cx="100" cy="110" r="17" fill="url(#bg1)"/><path d="M83 110h34M100 93v34M88 97c7 7 7 19 0 26M112 97c-7 7-7 19 0 26" stroke="#4a1c03" stroke-width="1.6" fill="none" opacity=".85"/></g>
+<g class="nt"><path d="${net.join(' ')} ${nx.join(' ')} M70 128 L130 128 M74 144 L126 144 M78 160 L122 160" stroke="rgba(255,255,255,.85)" stroke-width="1.6" fill="none"/></g>
+<path d="M66 112 A34 8 0 0 0 134 112" fill="none" stroke="#ff6a2b" stroke-width="5" stroke-linecap="round"/><path d="M66 112 A34 8 0 0 0 134 112" fill="none" stroke="#ffd0b0" stroke-width="1.5" opacity=".6"/>
+${tri?'<text class="t3" x="100" y="70" text-anchor="middle">3</text>':''}</svg>${nm?`<div class="hn">${esc(nm)}</div>`:''}`;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);try{navigator.vibrate&&navigator.vibrate(tri?[30,40,30]:25)}catch(e){}}
 function confeti(){const cs=[getComputedStyle(document.documentElement).getPropertyValue('--acc')||'#D7141A','#fff','#ffd60a','#30d158'];for(let i=0;i<30;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.setProperty('--dx',(Math.random()*160-80)+'px');c.style.setProperty('--r',(Math.random()*900)+'deg');c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}}
 function react(o,n){if(!o||n.ts<=o.ts)return;const du=(n.a||0)-(o.a||0),dt=(n.b||0)-(o.b||0);
 if(du>0){RUN.u+=du;RUN.t=0}if(dt>0){RUN.t+=dt;RUN.u=0}
 if(n.f&&!o.f){if((n.a||0)>(n.b||0))big(L.win,`${n.a} - ${n.b}`,1);return}
-if(du===3){hoop(1);return}
+const sc=(()=>{const e=(n.lg2||[]).find(x=>x[1]!=='R'&&x[1]!=='S'&&/^T[23]\+$/.test(x[x.length-1]));return e?e[2]:''})();if(du===3){hoop(1,sc);return}
 if(n.ra&&n.ra[1]&&(!o.ra||!o.ra[1]||o.ra[0]<6)&&n.ra[0]>=6||n.ra&&n.ra[1]&&o.ra&&o.ra[1]&&o.ra[0]<10&&n.ra[0]>=10){big(`${n.ra[0]}-0`,L.run,0);return}
-if(du===2)hoop(0);
+if(du===2)hoop(0,sc);
 if(n.q>o.q&&!n.f)big(o.q===2?L.qeH:L.qe(o.q>=4?'PR':'C'+o.q),'',0)}
 function gInit(){const ge=document.getElementById('ge');ge.innerHTML=EM.map(e=>`<button aria-label="${e}">${e}</button>`).join('');ge.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',ev=>{ev.preventDefault();tap(b.textContent,b)}));document.getElementById('gb').hidden=false;heatDraw();gLive()}
 try{LOGO=localStorage.getItem('lg_'+topic)||''}catch(e){}
