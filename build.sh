@@ -19,9 +19,7 @@ for env in prod beta; do
   cp src/live.html "$D/live.html"
   for w in 500 600 700 800; do cp "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-$w-normal.woff2" "$D/fonts/"; done
   cp src/icon.svg "$D/icon.svg"
-  convert -background none src/icon.svg -resize 192x192 "$D/icons/icon-192.png"
-  convert -background none src/icon.svg -resize 512x512 "$D/icons/icon-512.png"
-  convert -background none src/icon.svg -resize 180x180 "$D/icons/apple-touch-icon.png"
+  cp src/icons/*.png "$D/icons/"
 done
 [ -f _site/index.html ] || printf '<!DOCTYPE html><meta charset="utf-8"><title>Marcador Basket</title><p>En preparación.</p>' > _site/index.html
 touch _site/.nojekyll
