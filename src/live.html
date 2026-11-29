@@ -87,6 +87,7 @@ setInterval(ckTick,250);
 function take(txt){try{const m=JSON.parse(txt);if(!m||m.v!==1)return;if(m.li&&/^data:image\/jpeg;base64,/.test(m.li)){LOGO=m.li;try{localStorage.setItem('lg_'+topic,LOGO)}catch(e){}}if(m.k==='logo'){if(M)draw();return}if(!M||m.ts>=M.ts){const o=M;M=m;draw();if(LIVE)react(o,m)}}catch(e){}}
 
 /* ===== La grada ===== */
+const FB='https://marcadorbasket-f0345-default-rtdb.europe-west1.firebasedatabase.app';
 const EM=['🔥','👏','💪','🏀','❤️','😱'],MYID=(()=>{try{let i=localStorage.getItem('gid');if(!i){i=Math.random().toString(36).slice(2,10);localStorage.setItem('gid',i)}return i}catch(e){return Math.random().toString(36).slice(2,10)}})();
 let HEAT=[],PEND={},PT=null,LAST=0,RUN={u:0,t:0},PM=null;
 function flo(e){const d=document.createElement('div');d.className='fe';d.textContent=e;d.style.left=(8+Math.random()*80)+'vw';d.style.setProperty('--dx',(Math.random()*120-60)+'px');d.style.setProperty('--r',(Math.random()*60-30)+'deg');d.style.fontSize=(28+Math.random()*16)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
@@ -95,9 +96,9 @@ function heat(n){const t=Date.now();HEAT.push([t,n]);heatDraw()}
 function heatDraw(){const t=Date.now();HEAT=HEAT.filter(h=>t-h[0]<20000);let v=0;HEAT.forEach(h=>v+=h[1]*(1-(t-h[0])/20000));const p=Math.min(100,v*4),g=document.getElementById('gt');if(!g)return;g.firstChild.style.width=p+'%';g.classList.toggle('hot',p>=85);g.lastChild.textContent=p>=85?L.g3:p>=50?L.g2:p>=15?L.g1:L.g0}
 setInterval(heatDraw,1000);
 function tap(e,b){flo(e);heat(1);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}PEND[e]=(PEND[e]||0)+1;if(!PT)PT=setTimeout(flush,Math.max(400,3000-(Date.now()-LAST)))}
-function flush(){PT=null;const c=PEND;PEND={};if(!Object.keys(c).length)return;LAST=Date.now();fetch(`https://ntfy.sh/${topic}-g`,{method:'POST',headers:{'Cache':'no'},body:JSON.stringify({id:MYID,c})}).catch(()=>{})}
+function flush(){PT=null;const c=PEND;PEND={};if(!Object.keys(c).length)return;LAST=Date.now();fetch(`${FB}/live/${topic}/g.json`,{method:'POST',body:JSON.stringify(JSON.stringify({id:MYID,c}))}).catch(()=>{})}
 function gTake(txt){try{const m=JSON.parse(txt);if(!m||!m.c||m.id===MYID)return;const c={};let n=0;for(const e in m.c)if(EM.includes(e)){const v=Math.min(30,+m.c[e]||0);c[e]=v;n+=v}if(n){rain(c);heat(n)}}catch(e){}}
-function gLive(){try{const es=new EventSource(`https://ntfy.sh/${topic}-g/sse`);es.onmessage=ev=>{try{const o=JSON.parse(ev.data);if(o.event==='message')gTake(o.message)}catch(e){}}}catch(e){}}
+function gLive(){try{const es=new EventSource(`${FB}/live/${topic}/g.json`);let first=true;es.addEventListener('put',ev=>{try{const o=JSON.parse(ev.data);if(first&&o.path==='/'){first=false;return}first=false;if(typeof o.data==='string')gTake(o.data)}catch(e){}})}catch(e){}}
 function big(t,s,conf){const d=document.createElement('div');d.className='big';d.innerHTML=`<b>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2300);if(conf)confeti();try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}}
 function confeti(){const cs=[getComputedStyle(document.documentElement).getPropertyValue('--acc')||'#D7141A','#fff','#ffd60a','#30d158'];for(let i=0;i<70;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.setProperty('--dx',(Math.random()*160-80)+'px');c.style.setProperty('--r',(Math.random()*900)+'deg');c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}}
 function react(o,n){if(!o||n.ts<=o.ts)return;const du=(n.a||0)-(o.a||0),dt=(n.b||0)-(o.b||0);
@@ -110,7 +111,8 @@ if(n.q>o.q&&!n.f)big(o.q===2?L.qeH:L.qe(o.q>=4?'PR':'C'+o.q),'',0)}
 function gInit(){const ge=document.getElementById('ge');ge.innerHTML=EM.map(e=>`<button aria-label="${e}">${e}</button>`).join('');ge.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',ev=>{ev.preventDefault();tap(b.textContent,b)}));document.getElementById('gb').hidden=false;heatDraw();gLive()}
 try{LOGO=localStorage.getItem('lg_'+topic)||''}catch(e){}
 async function poll(){try{const r=await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=all`,{cache:'no-store'});const t=await r.text();t.split('\n').filter(Boolean).forEach(l=>{try{const o=JSON.parse(l);if(o.event==='message')take(o.message)}catch(e){}});if(!M)draw()}catch(e){draw()}}
-function live(){try{const es=new EventSource(`https://ntfy.sh/${topic}/sse`);es.onmessage=ev=>{try{const o=JSON.parse(ev.data);if(o.event==='message')take(o.message)}catch(e){}};es.onerror=()=>{}}catch(e){setInterval(poll,10000)}}
+function fbLive(){try{const es=new EventSource(`${FB}/live/${topic}/m.json`);es.addEventListener('put',ev=>{try{const o=JSON.parse(ev.data);if(typeof o.data==='string')take(o.data)}catch(e){}})}catch(e){}}
+function live(){fbLive();try{const es=new EventSource(`https://ntfy.sh/${topic}/sse`);es.onmessage=ev=>{try{const o=JSON.parse(ev.data);if(o.event==='message')take(o.message)}catch(e){}};es.onerror=()=>{}}catch(e){setInterval(poll,10000)}}
 let LIVE=false;if(topic){poll().then(()=>{LIVE=true;live()});gInit();document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}else draw();
 </script>
 </body></html>
